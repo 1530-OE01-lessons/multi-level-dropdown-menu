@@ -1,0 +1,155 @@
+/* Global Variables */
+
+:root {
+    --cyan-900: #006064;
+    --cyan-700: #0097a7;
+    --grey-50: #eceff1;
+    --grey-100: #cfd8dc;
+    --grey-900: #263238;
+    --box-shadow: 10px 10px 19px 0px rgba(236, 239, 241, 1);
+}
+
+/* Soft Reset */
+
+body {
+    color: var(--grey-900);
+    font-family: "Open Sans", sans-serif;
+}
+
+/** utility **/
+
+.flex-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.inner-container {
+    margin: auto;
+    max-width: 80rem; /**1280px**/
+}
+
+.wide-flex {
+    display: flex;
+    flex-flow: column wrap;
+    gap: 1rem;
+}
+
+/** type **/
+h1 {
+    font-weight: 300;
+    line-height: 1.1;
+    margin: 0;
+}
+h1 a {
+     font-size: 2.125rem;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+a,
+button {
+    font-size: 1.125rem;
+}
+a {
+    color: var(--cyan-900);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+a:hover,
+a:focus {
+    color: var(--cyan-700);
+    text-decoration: underline;
+}
+
+/** component styles **/
+
+header {
+    border-bottom: 1px solid var(--grey-100);
+    box-shadow: 10px 10px 19px rgba(236,239, 241, 1);
+    padding: 0.25rem 1rem;
+}
+
+svg {
+    height: 1.125rem;
+}
+
+/** We're preparing this for later. We need to make this relatively positioned (.top-level) because we are going to absolutely position our dropdown menu underneath it. Note that relatively positioning something does not move or change where this element is in the layout **/
+
+.top-level {
+    position: relative;
+}
+
+.toggle-btn {
+    background-color: var(--cyan-900);
+    border: none;
+    border-radius: 1rem;
+    color: #fff;
+    cursor: pointer;
+    margin-right: 1rem;
+    padding: 0.25rem 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.toggle-btn:hover,
+.toggle-btn:focus {
+    background-color: var(--cyan-700);
+}
+
+ul:not(.dropdown) a,
+.toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+
+/** styling the dropdown menu **/
+.dropdown {
+    line-height: 2;
+    padding-left: 1.25rem;
+}
+
+/** This is going to be our default state for our dropdown menu. We will assign this class because we want it to be hidden when the user initial loads the page. **/
+
+.collapsed {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+/** with Javascript, we will dynamically add or remove this class. It will take precedence over .collapsed because .expanded is defined lower in the cascade and has the same level of specificity. **/
+
+.expanded {
+    max-height: 100vh; /** or unset **/
+    visibility: visible;
+    opacity: 1;
+}
+
+@media screen and (min-width: 980px) {
+    .wide-flex {
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        /**gap: 1.5rem;**/
+    }
+
+    .dropdown {
+        position: absolute;
+        background-color: #fff;
+        border: 1px solid var(--grey-100);
+        border-radius: 0 0 4px 4px;
+        left: 0;
+        top: 3rem;
+        min-width: 11.5rem;
+        padding: 1rem;
+    }
+
+}
